@@ -1,5 +1,5 @@
 import { useScrollReveal, useProgressBars } from '@/hooks/useScrollReveal';
-import Cursor from '@/components/Cursor';
+import TargetCursor from '@/components/TargetCursor/TargetCursor';
 import Background from '@/components/Background';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
@@ -19,7 +19,24 @@ function App() {
     <>
       {/* Page-load overlay: fades from solid black to transparent on every load */}
       <div className="page-overlay" aria-hidden="true" />
-      <Cursor />
+      <TargetCursor
+        spinDuration={2}
+        hoverDuration={0.2}
+        size={36}
+        cornerSize={12}
+        thickness={3}
+        padding={6}
+        dotSize={4}
+        cursorColor="#ffffff"
+        cursorColorOnTarget="#ffffff"
+        blendMode="difference"
+        parallaxOn
+        matchRadius
+        showLabel
+        clickEffect
+        hideDefaultCursor
+        targetSelector="a, button, .cursor-target, [role='button'], input, textarea"
+      />
       <Background />
       <div className="noise-overlay" />
       <Navbar />

@@ -32,7 +32,7 @@ export default function Experience() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Experience Timeline */}
           <div>
-            <h3 className="flex items-center gap-2 text-xl font-semibold text-white mb-8 reveal" style={{ fontFamily: 'var(--font-alt)' }}>
+            <h3 className="flex items-center gap-2 text-xl font-bold text-[#111110] mb-8 reveal" style={{ fontFamily: 'var(--font-alt)' }}>
               <Briefcase size={20} style={{ color: 'var(--accent)' }} /> Work Experience
             </h3>
             <div className="relative pl-8">
@@ -41,24 +41,24 @@ export default function Experience() {
               {experiences.map((exp, i) => (
                 <div key={i} className="relative mb-8 reveal-left" style={{ transitionDelay: `${i * 0.1}s` }}>
                   {/* Dot */}
-                  <div className="absolute -left-7 top-1.5 w-4 h-4 rounded-full" style={{ background: 'var(--accent)', boxShadow: '0 0 15px rgba(169,28,38,0.5)', zIndex: 10 }} />
+                  <div className="absolute -left-7 top-1.5 w-4 h-4 rounded-full" style={{ background: 'var(--accent)', boxShadow: '0 0 10px rgba(240,68,36,0.35)', zIndex: 10 }} />
                   <BorderGlow
                     edgeSensitivity={30}
-                    glowColor="354 83 40"
-                    backgroundColor="rgba(18, 15, 23, 0.65)"
+                    glowColor="12 88 54"
+                    backgroundColor="#FFFFFF"
                     borderRadius={16}
                     glowRadius={40}
-                    glowIntensity={1}
+                    glowIntensity={0.8}
                     coneSpread={25}
                     animated={false}
-                    colors={['#A91C26', '#188F87', '#A91C26']}
+                    colors={['#F04424', '#111110', '#F04424']}
                   >
-                    <div className="p-5 h-full">
+                    <div className="p-5 h-full shadow-xs">
                       <span className="text-xs font-semibold" style={{ fontFamily: 'var(--font-alt)', color: 'var(--accent)', letterSpacing: '0.05em' }}>
                         {exp.period}
                       </span>
-                      <h4 className="text-lg font-semibold text-white mt-1" style={{ fontFamily: 'var(--font-alt)' }}>{exp.role}</h4>
-                      <p className="text-sm mb-2" style={{ fontFamily: 'var(--font-alt)', color: 'var(--text-secondary)' }}>{exp.company}</p>
+                      <h4 className="text-lg font-bold text-[#111110] mt-1" style={{ fontFamily: 'var(--font-alt)' }}>{exp.role}</h4>
+                      <p className="text-sm mb-2 font-medium" style={{ fontFamily: 'var(--font-alt)', color: 'var(--text-secondary)' }}>{exp.company}</p>
                       <p className="text-sm" style={{ fontFamily: 'var(--font-body)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{exp.desc}</p>
                     </div>
                   </BorderGlow>
@@ -69,7 +69,7 @@ export default function Experience() {
 
           {/* Education */}
           <div>
-            <h3 className="flex items-center gap-2 text-xl font-semibold text-white mb-8 reveal" style={{ fontFamily: 'var(--font-alt)' }}>
+            <h3 className="flex items-center gap-2 text-xl font-bold text-[#111110] mb-8 reveal" style={{ fontFamily: 'var(--font-alt)' }}>
               <GraduationCap size={20} style={{ color: 'var(--accent)' }} /> Education
             </h3>
             <div className="space-y-4">
@@ -77,21 +77,21 @@ export default function Experience() {
                 <div key={i} className="reveal-right" style={{ transitionDelay: `${i * 0.1}s` }}>
                   <BorderGlow
                     edgeSensitivity={30}
-                    glowColor="354 83 40"
-                    backgroundColor="rgba(18, 15, 23, 0.65)"
+                    glowColor="12 88 54"
+                    backgroundColor="#FFFFFF"
                     borderRadius={16}
                     glowRadius={40}
-                    glowIntensity={1}
+                    glowIntensity={0.8}
                     coneSpread={25}
                     animated={false}
-                    colors={['#A91C26', '#188F87', '#A91C26']}
+                    colors={['#F04424', '#111110', '#F04424']}
                   >
-                    <div className="p-5 h-full">
+                    <div className="p-5 h-full shadow-xs">
                       <span className="text-xs font-semibold" style={{ fontFamily: 'var(--font-alt)', color: 'var(--accent)', letterSpacing: '0.05em' }}>
                         {edu.period}
                       </span>
-                      <h4 className="text-lg font-semibold text-white mt-1" style={{ fontFamily: 'var(--font-alt)' }}>{edu.degree}</h4>
-                      <p className="text-sm mb-3" style={{ fontFamily: 'var(--font-alt)', color: 'var(--text-secondary)' }}>{edu.institution}</p>
+                      <h4 className="text-lg font-bold text-[#111110] mt-1" style={{ fontFamily: 'var(--font-alt)' }}>{edu.degree}</h4>
+                      <p className="text-sm mb-3 font-medium" style={{ fontFamily: 'var(--font-alt)', color: 'var(--text-secondary)' }}>{edu.institution}</p>
                       <ul className="space-y-1">
                         {edu.achievements.map((a) => (
                           <li key={a} className="flex items-center gap-2 text-xs" style={{ fontFamily: 'var(--font-body)', color: 'var(--text-secondary)' }}>

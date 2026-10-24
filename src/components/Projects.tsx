@@ -117,21 +117,23 @@ export default function Projects() {
               <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-xl shrink-0">
                 <img
                   src={p.img}
-                  alt={`${p.title} — ${p.category} project by Vaishnav Shalikumar`}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  alt={`${p.title} — ${p.category} project by Vaishnav S`}
+                  width={600}
+                  height={320}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
 
                 {/* Category Badge */}
                 <span
                   className="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-bold backdrop-blur-md"
                   style={{
-                    fontFamily: 'var(--font-alt)',
+                    fontFamily: 'var(--font-mono-tech, monospace)',
                     letterSpacing: '0.08em',
-                    background: 'rgba(0,0,0,0.65)',
-                    color: 'var(--accent)',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    background: 'rgba(243, 240, 232, 0.92)',
+                    color: '#F04424',
+                    border: '1px solid rgba(17,17,16,0.15)',
                   }}
                 >
                   {p.num} / {p.category}
@@ -145,9 +147,9 @@ export default function Projects() {
                     rel="noopener noreferrer"
                     aria-label={`Open ${p.title} website`}
                     className="absolute top-3 right-3 grid place-items-center w-8 h-8 rounded-full backdrop-blur-md transition-transform hover:scale-110"
-                    style={{ background: 'rgba(0,0,0,0.65)', border: '1px solid rgba(255,255,255,0.15)' }}
+                    style={{ background: 'rgba(243, 240, 232, 0.92)', border: '1px solid rgba(17,17,16,0.15)' }}
                   >
-                    <ArrowUpRight size={16} className="text-white" />
+                    <ArrowUpRight size={16} className="text-[#111110]" />
                   </a>
                 )}
               </div>
@@ -157,13 +159,13 @@ export default function Projects() {
                 <div>
                   <h3
                     className="text-lg sm:text-xl font-bold leading-snug mb-1.5"
-                    style={{ fontFamily: 'var(--font-alt)', color: '#ffffff' }}
+                    style={{ fontFamily: 'var(--font-alt)', color: '#111110' }}
                   >
                     {p.title}
                   </h3>
 
                   <p
-                    className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3 line-clamp-2"
+                    className="text-xs sm:text-sm text-[#55534E] leading-relaxed mb-3 line-clamp-2"
                     style={{ fontFamily: 'var(--font-body)' }}
                   >
                     {p.desc}
@@ -178,14 +180,14 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3 pt-2 border-t border-white/10">
+                  <div className="flex items-center gap-3 pt-2 border-t border-[#111110]/10">
                     {p.url && (
                       <a
                         href={p.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View live demo of ${p.title}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white glass transition-all hover:bg-red-900/30"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#111110] bg-white border border-[#111110]/15 transition-all hover:bg-[#F04424] hover:text-white hover:border-[#F04424]"
                         style={{ fontFamily: 'var(--font-alt)' }}
                       >
                         <ExternalLink size={12} /> Live Demo
@@ -196,7 +198,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View code for ${p.title}`}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 glass transition-all hover:text-white hover:bg-white/10"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#55534E] bg-white/70 border border-[#111110]/12 transition-all hover:text-[#111110] hover:bg-[#111110]/5"
                       style={{ fontFamily: 'var(--font-alt)' }}
                     >
                       <Github size={12} /> Code

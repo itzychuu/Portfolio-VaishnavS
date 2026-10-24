@@ -53,36 +53,56 @@ export default function TiltedCard({
     damping: 30,
     mass: 1
   });
-
-  const [lastY, setLastY] = useState<number>(0);
+  const lastYRef = useRef<number>(0);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafId = useRef<number | null>(null);
 
   function handleMouse(e: React.MouseEvent<HTMLElement>) {
     if (!ref.current) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
 
-    const rect = ref.current.getBoundingClientRect();
-    const offsetX = e.clientX - rect.left - rect.width / 2;
-    const offsetY = e.clientY - rect.top - rect.height / 2;
+    if (!rectRef.current) {
+      rectRef.current = ref.current.getBoundingClientRect();
+    }
+    const rect = rectRef.current;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
 
-    const rotationX = (offsetY / (rect.height / 2)) * -rotateAmplitude;
-    const rotationY = (offsetX / (rect.width / 2)) * rotateAmplitude;
+    if (rafId.current !== null) return;
+    rafId.current = requestAnimationFrame(() => {
+      rafId.current = null;
+      const offsetX = clientX - rect.left - rect.width / 2;
+      const offsetY = clientY - rect.top - rect.height / 2;
 
-    rotateX.set(rotationX);
-    rotateY.set(rotationY);
+      const rotationX = (offsetY / (rect.height / 2)) * -rotateAmplitude;
+      const rotationY = (offsetX / (rect.width / 2)) * rotateAmplitude;
 
-    x.set(e.clientX - rect.left);
-    y.set(e.clientY - rect.top);
+      rotateX.set(rotationX);
+      rotateY.set(rotationY);
 
-    const velocityY = offsetY - lastY;
-    rotateFigcaption.set(-velocityY * 0.6);
-    setLastY(offsetY);
+      x.set(clientX - rect.left);
+      y.set(clientY - rect.top);
+
+      const velocityY = offsetY - lastYRef.current;
+      rotateFigcaption.set(-velocityY * 0.6);
+      lastYRef.current = offsetY;
+    });
   }
 
   function handleMouseEnter() {
+    if (ref.current) {
+      rectRef.current = ref.current.getBoundingClientRect();
+    }
     scale.set(scaleOnHover);
     opacity.set(1);
   }
 
   function handleMouseLeave() {
+    if (rafId.current !== null) {
+      cancelAnimationFrame(rafId.current);
+      rafId.current = null;
+    }
+    rectRef.current = null;
     opacity.set(0);
     scale.set(1);
     rotateX.set(0);
@@ -119,6 +139,7 @@ export default function TiltedCard({
         <motion.img
           src={imageSrc}
           alt={altText}
+          loading="lazy"
           className="tilted-card-img"
           style={{
             width: imageWidth,

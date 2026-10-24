@@ -2,15 +2,24 @@ import { useEffect, useRef } from 'react';
 
 export function useScrollReveal() {
   useEffect(() => {
+    // If reduced motion is requested, reveal all elements immediately
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach((el) => {
+        el.classList.add('visible');
+      });
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
 
     const elements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
@@ -22,16 +31,22 @@ export function useScrollReveal() {
 
 export function useProgressBars() {
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.progress-fill').forEach((fill) => fill.classList.add('animate'));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const fills = entry.target.querySelectorAll('.progress-fill');
             fills.forEach((fill) => fill.classList.add('animate'));
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.2 }
     );
 
     const sections = document.querySelectorAll('.skills-section');
@@ -41,7 +56,7 @@ export function useProgressBars() {
   }, []);
 }
 
-export function useCounter(target: number, duration = 2000) {
+export function useCounter(target: number, duration = 1600) {
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
 
@@ -49,10 +64,16 @@ export function useCounter(target: number, duration = 2000) {
     const el = ref.current;
     if (!el) return;
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = target.toString();
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && !started.current) {
           started.current = true;
+          observer.unobserve(el);
           const start = performance.now();
           const tick = (now: number) => {
             const progress = Math.min((now - start) / duration, 1);
@@ -64,7 +85,7 @@ export function useCounter(target: number, duration = 2000) {
           requestAnimationFrame(tick);
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.3 }
     );
 
     observer.observe(el);

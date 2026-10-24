@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface ColorRGB {
   r: number;
@@ -61,12 +61,12 @@ function pointerPrototype(): Pointer {
 
 export default function Cursor({
   SIM_RESOLUTION = 128,
-  DYE_RESOLUTION = 1440,
+  DYE_RESOLUTION = 768,
   CAPTURE_RESOLUTION = 512,
   DENSITY_DISSIPATION = 6.5,
   VELOCITY_DISSIPATION = 3.0,
   PRESSURE = 0.1,
-  PRESSURE_ITERATIONS = 20,
+  PRESSURE_ITERATIONS = 10,
   CURL = 3,
   SPLAT_RADIUS = 0.4,
   SPLAT_FORCE = 6000,
@@ -78,8 +78,20 @@ export default function Cursor({
   COLOR = '#a91c26'
 }: SplashCursorProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [disabled, setDisabled] = useState(true);
 
   useEffect(() => {
+    const isTouchOrCoarse =
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !window.matchMedia('(hover: hover)').matches ||
+      'ontouchstart' in window;
+
+    setDisabled(isTouchOrCoarse);
+  }, []);
+
+  useEffect(() => {
+    if (disabled) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -851,16 +863,36 @@ export default function Cursor({
     initFramebuffers();
 
     let lastUpdateTime = Date.now();
+    let lastActiveTime = Date.now();
+    let animRunning = false;
     let colorUpdateTimer = 0.0;
-    let animId: number;
+    let animId = 0;
+
+    function startLoop() {
+      lastActiveTime = Date.now();
+      if (!animRunning && !document.hidden) {
+        animRunning = true;
+        lastUpdateTime = Date.now();
+        animId = requestAnimationFrame(updateFrame);
+      }
+    }
 
     function updateFrame() {
+      const now = Date.now();
       const dt = calcDeltaTime();
       if (resizeCanvas()) initFramebuffers();
       updateColors(dt);
       applyInputs();
       step(dt);
       render(null);
+
+      // Pause loop after 1.5s of pointer inactivity to drop idle CPU/GPU to 0%
+      if (now - lastActiveTime > 1500) {
+        animRunning = false;
+        animId = 0;
+        return;
+      }
+
       animId = requestAnimationFrame(updateFrame);
     }
 
@@ -1205,6 +1237,7 @@ export default function Cursor({
     }
 
     const onMouseDown = (e: MouseEvent) => {
+      startLoop();
       const pointer = pointers[0];
       const posX = scaleByPixelRatio(e.clientX);
       const posY = scaleByPixelRatio(e.clientY);
@@ -1213,16 +1246,17 @@ export default function Cursor({
     };
 
     const handleFirstMouseMove = (e: MouseEvent) => {
+      startLoop();
       const pointer = pointers[0];
       const posX = scaleByPixelRatio(e.clientX);
       const posY = scaleByPixelRatio(e.clientY);
       const color = generateColor();
-      updateFrame();
       updatePointerMoveData(pointer, posX, posY, color);
       document.body.removeEventListener('mousemove', handleFirstMouseMove);
     };
 
     const onMouseMove = (e: MouseEvent) => {
+      startLoop();
       const pointer = pointers[0];
       const posX = scaleByPixelRatio(e.clientX);
       const posY = scaleByPixelRatio(e.clientY);
@@ -1230,65 +1264,30 @@ export default function Cursor({
       updatePointerMoveData(pointer, posX, posY, color);
     };
 
-    const handleFirstTouchStart = (e: TouchEvent) => {
-      const touches = e.targetTouches;
-      const pointer = pointers[0];
-      for (let i = 0; i < touches.length; i++) {
-        const posX = scaleByPixelRatio(touches[i].clientX);
-        const posY = scaleByPixelRatio(touches[i].clientY);
-        updateFrame();
-        updatePointerDownData(pointer, touches[i].identifier, posX, posY);
-      }
-      document.body.removeEventListener('touchstart', handleFirstTouchStart);
-    };
-
-    const onTouchStart = (e: TouchEvent) => {
-      const touches = e.targetTouches;
-      const pointer = pointers[0];
-      for (let i = 0; i < touches.length; i++) {
-        const posX = scaleByPixelRatio(touches[i].clientX);
-        const posY = scaleByPixelRatio(touches[i].clientY);
-        updatePointerDownData(pointer, touches[i].identifier, posX, posY);
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        if (animId) cancelAnimationFrame(animId);
+        animRunning = false;
+        animId = 0;
+      } else {
+        startLoop();
       }
     };
 
-    const onTouchMove = (e: TouchEvent) => {
-      const touches = e.targetTouches;
-      const pointer = pointers[0];
-      for (let i = 0; i < touches.length; i++) {
-        const posX = scaleByPixelRatio(touches[i].clientX);
-        const posY = scaleByPixelRatio(touches[i].clientY);
-        updatePointerMoveData(pointer, posX, posY, pointer.color);
-      }
-    };
-
-    const onTouchEnd = (e: TouchEvent) => {
-      const touches = e.changedTouches;
-      const pointer = pointers[0];
-      for (let i = 0; i < touches.length; i++) {
-        updatePointerUpData(pointer);
-      }
-    };
-
-    window.addEventListener('mousedown', onMouseDown);
-    document.body.addEventListener('mousemove', handleFirstMouseMove);
-    window.addEventListener('mousemove', onMouseMove);
-    document.body.addEventListener('touchstart', handleFirstTouchStart);
-    window.addEventListener('touchstart', onTouchStart, false);
-    window.addEventListener('touchmove', onTouchMove, false);
-    window.addEventListener('touchend', onTouchEnd);
+    window.addEventListener('mousedown', onMouseDown, { passive: true });
+    document.body.addEventListener('mousemove', handleFirstMouseMove, { passive: true });
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
       if (animId) cancelAnimationFrame(animId);
       window.removeEventListener('mousedown', onMouseDown);
       document.body.removeEventListener('mousemove', handleFirstMouseMove);
       window.removeEventListener('mousemove', onMouseMove);
-      document.body.removeEventListener('touchstart', handleFirstTouchStart);
-      window.removeEventListener('touchstart', onTouchStart);
-      window.removeEventListener('touchmove', onTouchMove);
-      window.removeEventListener('touchend', onTouchEnd);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, [
+    disabled,
     SIM_RESOLUTION,
     DYE_RESOLUTION,
     CAPTURE_RESOLUTION,
@@ -1306,6 +1305,8 @@ export default function Cursor({
     RAINBOW_MODE,
     COLOR
   ]);
+
+  if (disabled) return null;
 
   return (
     <div

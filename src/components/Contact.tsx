@@ -8,10 +8,10 @@ const contactInfo = [
 ];
 
 const socials = [
-  { icon: Linkedin,   href: 'https://www.linkedin.com/in/1920-vaishnav-s/',   label: 'Connect with Vaishnav Shalikumar on LinkedIn' },
-  { icon: Github,     href: 'https://github.com/itzychuu',         label: "View Vaishnav Shalikumar's GitHub profile" },
-  { icon: Twitter,    href: 'https://x.com/_why_choo_',        label: 'Follow Vaishnav Shalikumar on X' },
-  { icon: Instagram,  href: 'https://www.instagram.com/_y._chuu._',      label: 'Follow Vaishnav Shalikumar on Instagram' }
+  { icon: Linkedin,   href: 'https://www.linkedin.com/in/1920-vaishnav-s/',   label: 'Connect with Vaishnav S on LinkedIn' },
+  { icon: Github,     href: 'https://github.com/itzychuu',         label: "View Vaishnav S's GitHub profile" },
+  { icon: Twitter,    href: 'https://x.com/_why_choo_',        label: 'Follow Vaishnav S on X' },
+  { icon: Instagram,  href: 'https://www.instagram.com/_y._chuu._',      label: 'Follow Vaishnav S on Instagram' }
 ];
 
 export default function Contact() {
@@ -67,14 +67,13 @@ export default function Contact() {
                   key={c.label}
                   href={c.href}
                   className="flex items-center gap-4 glass card-tilt rounded-2xl p-4 transition-all"
-                  style={{ cursor: 'none' }}
                 >
-                  <div className="flex items-center justify-center w-12 h-12 rounded-xl" style={{ background: 'rgba(169,28,38,0.12)' }}>
+                  <div className="flex items-center justify-center w-12 h-12 rounded-xl" style={{ background: 'rgba(240,68,36,0.1)' }}>
                     <c.icon size={20} style={{ color: 'var(--accent)' }} />
                   </div>
                   <div>
-                    <p className="text-xs uppercase tracking-widest" style={{ fontFamily: 'var(--font-alt)', color: 'var(--text-secondary)' }}>{c.label}</p>
-                    <p className="text-sm font-semibold text-white" style={{ fontFamily: 'var(--font-alt)' }}>{c.value}</p>
+                    <p className="text-xs uppercase tracking-widest font-mono" style={{ fontFamily: 'var(--font-mono-tech, monospace)', color: 'var(--text-secondary)' }}>{c.label}</p>
+                    <p className="text-sm font-bold text-[#111110]" style={{ fontFamily: 'var(--font-alt)' }}>{c.value}</p>
                   </div>
                 </a>
               ))}
@@ -89,12 +88,9 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="glass rounded-full p-3 transition-all duration-300 hover:scale-110"
-                  style={{ cursor: 'none' }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(169,28,38,0.15)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(169,28,38,0.4)'; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = ''; (e.currentTarget as HTMLElement).style.borderColor = ''; }}
+                  className="group bg-white border border-[#111110]/12 rounded-full p-3 transition-all duration-200 hover:bg-[#F04424] hover:border-[#F04424] hover:scale-105 shadow-xs"
                 >
-                  <s.icon size={18} style={{ color: 'var(--text-secondary)' }} />
+                  <s.icon size={18} className="text-[#111110] transition-colors duration-200 group-hover:text-white" />
                 </a>
               ))}
             </div>
@@ -102,7 +98,7 @@ export default function Contact() {
 
           {/* Right: form */}
           <div className="reveal-right">
-            <form onSubmit={onSubmit} className="glass rounded-3xl p-8 space-y-5" noValidate>
+            <form onSubmit={onSubmit} className="glass rounded-3xl p-8 space-y-5 shadow-sm" noValidate>
               {/* Honeypot */}
               <input type="text" name="_gotcha" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
 
@@ -147,10 +143,25 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="btn-magnetic w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-white text-sm font-semibold transition-all duration-300"
-                style={{ background: sent ? '#22c55e' : 'var(--accent)', fontFamily: 'var(--font-alt)', letterSpacing: '0.05em' }}
-                onMouseEnter={(e) => { if (!sent) (e.currentTarget as HTMLElement).style.boxShadow = '0 0 30px rgba(169,28,38,0.5)'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}
+                className="btn-magnetic w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold transition-all duration-300 shadow-sm"
+                style={{
+                  background: sent ? '#22c55e' : '#111110',
+                  color: '#F3F0E8',
+                  fontFamily: 'var(--font-mono-tech, monospace)',
+                  letterSpacing: '0.08em',
+                }}
+                onMouseEnter={(e) => {
+                  if (!sent) {
+                    (e.currentTarget as HTMLElement).style.background = '#F04424';
+                    (e.currentTarget as HTMLElement).style.boxShadow = '0 6px 20px rgba(240,68,36,0.3)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!sent) {
+                    (e.currentTarget as HTMLElement).style.background = '#111110';
+                    (e.currentTarget as HTMLElement).style.boxShadow = 'none';
+                  }
+                }}
               >
                 {sent ? (
                   <>Message Sent!</>

@@ -83,14 +83,14 @@ const BorderGlow: React.FC<BorderGlowProps> = ({
   fillOpacity = 0.5,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef<number | null>(null);
 
-  const getCenterOfElement = useCallback((el: HTMLElement) => {
-    const { width, height } = el.getBoundingClientRect();
-    return [width / 2, height / 2];
+  const getCenterOfElement = useCallback((w: number, h: number) => {
+    return [w / 2, h / 2];
   }, []);
 
-  const getEdgeProximity = useCallback((el: HTMLElement, x: number, y: number) => {
-    const [cx, cy] = getCenterOfElement(el);
+  const getEdgeProximity = useCallback((cx: number, cy: number, x: number, y: number) => {
     const dx = x - cx;
     const dy = y - cy;
     let kx = Infinity;
@@ -98,10 +98,9 @@ const BorderGlow: React.FC<BorderGlowProps> = ({
     if (dx !== 0) kx = cx / Math.abs(dx);
     if (dy !== 0) ky = cy / Math.abs(dy);
     return Math.min(Math.max(1 / Math.min(kx, ky), 0), 1);
-  }, [getCenterOfElement]);
+  }, []);
 
-  const getCursorAngle = useCallback((el: HTMLElement, x: number, y: number) => {
-    const [cx, cy] = getCenterOfElement(el);
+  const getCursorAngle = useCallback((cx: number, cy: number, x: number, y: number) => {
     const dx = x - cx;
     const dy = y - cy;
     if (dx === 0 && dy === 0) return 0;
@@ -109,22 +108,47 @@ const BorderGlow: React.FC<BorderGlowProps> = ({
     let degrees = radians * (180 / Math.PI) + 90;
     if (degrees < 0) degrees += 360;
     return degrees;
-  }, [getCenterOfElement]);
+  }, []);
+
+  const handlePointerEnter = useCallback(() => {
+    if (cardRef.current) {
+      rectRef.current = cardRef.current.getBoundingClientRect();
+    }
+  }, []);
+
+  const handlePointerLeave = useCallback(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    rectRef.current = null;
+  }, []);
 
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
     const card = cardRef.current;
     if (!card) return;
 
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    if (!rectRef.current) {
+      rectRef.current = card.getBoundingClientRect();
+    }
+    const rect = rectRef.current;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
 
-    const edge = getEdgeProximity(card, x, y);
-    const angle = getCursorAngle(card, x, y);
+    if (rafRef.current !== null) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const [cx, cy] = getCenterOfElement(rect.width, rect.height);
+      const edge = getEdgeProximity(cx, cy, x, y);
+      const angle = getCursorAngle(cx, cy, x, y);
 
-    card.style.setProperty('--edge-proximity', `${(edge * 100).toFixed(3)}`);
-    card.style.setProperty('--cursor-angle', `${angle.toFixed(3)}deg`);
-  }, [getEdgeProximity, getCursorAngle]);
+      card.style.setProperty('--edge-proximity', `${(edge * 100).toFixed(1)}`);
+      card.style.setProperty('--cursor-angle', `${angle.toFixed(1)}deg`);
+    });
+  }, [getCenterOfElement, getEdgeProximity, getCursorAngle]);
 
   useEffect(() => {
     if (!animated || !cardRef.current) return;
@@ -152,6 +176,8 @@ const BorderGlow: React.FC<BorderGlowProps> = ({
   return (
     <div
       ref={cardRef}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
       onPointerMove={handlePointerMove}
       className={`border-glow-card ${className}`}
       style={{

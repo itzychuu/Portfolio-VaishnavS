@@ -130,26 +130,26 @@ export default function Skills() {
               key={cat.name}
               className="reveal"
               edgeSensitivity={30}
-              glowColor="354 83 40"
-              backgroundColor="rgba(18, 15, 23, 0.65)"
+              glowColor="12 88 54"
+              backgroundColor="#FFFFFF"
               borderRadius={16}
               glowRadius={40}
-              glowIntensity={1}
+              glowIntensity={0.8}
               coneSpread={25}
               animated={false}
-              colors={['#A91C26', '#188F87', '#A91C26']}
+              colors={['#F04424', '#111110', '#F04424']}
             >
-              <div className="p-6 h-full flex flex-col justify-between" style={{ transitionDelay: `${i * 0.05}s` }}>
+              <div className="p-6 h-full flex flex-col justify-between shadow-xs" style={{ transitionDelay: `${i * 0.05}s` }}>
                 {/* Header */}
                 <div>
                   <div className="flex items-center gap-3 mb-6">
                     <div
                       className="flex items-center justify-center w-10 h-10 rounded-xl shrink-0"
-                      style={{ background: 'rgba(169,28,38,0.12)', border: '1px solid rgba(169,28,38,0.2)' }}
+                      style={{ background: 'rgba(240,68,36,0.1)', border: '1px solid rgba(240,68,36,0.2)' }}
                     >
                       <cat.icon size={18} style={{ color: 'var(--accent)' }} />
                     </div>
-                    <h3 className="text-lg font-semibold text-white" style={{ fontFamily: 'var(--font-alt)', letterSpacing: '0.02em' }}>
+                    <h3 className="text-lg font-bold text-[#111110]" style={{ fontFamily: 'var(--font-alt)', letterSpacing: '0.02em' }}>
                       {cat.name}
                     </h3>
                   </div>

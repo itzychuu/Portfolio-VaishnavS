@@ -74,17 +74,17 @@ export default function Certificates() {
                 key={cert.title + cert.issuer}
                 className="reveal-scale"
                 edgeSensitivity={30}
-                glowColor="354 83 40"
-                backgroundColor="rgba(18, 15, 23, 0.65)"
+                glowColor="12 88 54"
+                backgroundColor="#FFFFFF"
                 borderRadius={16}
                 glowRadius={40}
-                glowIntensity={1}
+                glowIntensity={0.8}
                 coneSpread={25}
                 animated={false}
-                colors={['#A91C26', '#188F87', '#A91C26']}
+                colors={['#F04424', '#111110', '#F04424']}
               >
                 <div
-                  className="p-6 h-full flex flex-col justify-between"
+                  className="p-6 h-full flex flex-col justify-between shadow-xs"
                   style={{ transitionDelay: `${i * 0.1}s` }}
                 >
                   <div>
@@ -92,13 +92,13 @@ export default function Certificates() {
                     <div className="flex items-center justify-between mb-6">
                       <div
                         className="flex items-center justify-center w-12 h-12 rounded-xl transition-transform duration-300 group-hover:scale-110"
-                        style={{ background: 'rgba(169, 28, 38, 0.12)', border: '1px solid rgba(169, 28, 38, 0.25)' }}
+                        style={{ background: 'rgba(240, 68, 36, 0.1)', border: '1px solid rgba(240, 68, 36, 0.25)' }}
                       >
                         <Icon size={22} style={{ color: 'var(--accent)' }} />
                       </div>
                       <span
-                        className="text-xs font-semibold px-3 py-1 rounded-full glass"
-                        style={{ fontFamily: 'var(--font-alt)', color: 'var(--accent)', letterSpacing: '0.05em' }}
+                        className="text-xs font-semibold px-3 py-1 rounded-full"
+                        style={{ fontFamily: 'var(--font-mono-tech, monospace)', color: 'var(--accent)', background: 'rgba(243,240,232,0.9)', border: '1px solid rgba(17,17,16,0.12)', letterSpacing: '0.05em' }}
                       >
                         {cert.category}
                       </span>
@@ -106,7 +106,7 @@ export default function Certificates() {
 
                     {/* Title & Issuer */}
                     <h3
-                      className="text-xl font-bold text-white mb-2 transition-colors duration-300"
+                      className="text-xl font-bold text-[#111110] mb-2 transition-colors duration-300"
                       style={{ fontFamily: 'var(--font-alt)' }}
                     >
                       {cert.title}
@@ -120,8 +120,8 @@ export default function Certificates() {
                   </div>
 
                   {/* Footer status & button */}
-                  <div className="flex items-center justify-between pt-4 border-t border-white/10 mt-auto">
-                    <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-medium" style={{ fontFamily: 'var(--font-alt)' }}>
+                  <div className="flex items-center justify-between pt-4 border-t border-[#111110]/10 mt-auto">
+                    <div className="flex items-center gap-1.5 text-xs text-emerald-600 font-medium" style={{ fontFamily: 'var(--font-alt)' }}>
                       <CheckCircle2 size={14} />
                       <span>{cert.date}</span>
                     </div>
@@ -130,19 +130,21 @@ export default function Certificates() {
                       href={cert.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white transition-all duration-300 hover:scale-105"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#111110] transition-all duration-300 hover:scale-105"
                       style={{
                         fontFamily: 'var(--font-alt)',
-                        background: 'rgba(169, 28, 38, 0.15)',
-                        border: '1px solid rgba(169, 28, 38, 0.35)',
+                        background: 'rgba(240, 68, 36, 0.1)',
+                        border: '1px solid rgba(240, 68, 36, 0.25)',
                       }}
                       onMouseEnter={(e) => {
                         (e.currentTarget as HTMLElement).style.background = 'var(--accent)';
+                        (e.currentTarget as HTMLElement).style.color = '#FFFFFF';
                         (e.currentTarget as HTMLElement).style.borderColor = 'var(--accent)';
                       }}
                       onMouseLeave={(e) => {
-                        (e.currentTarget as HTMLElement).style.background = 'rgba(169, 28, 38, 0.15)';
-                        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(169, 28, 38, 0.35)';
+                        (e.currentTarget as HTMLElement).style.background = 'rgba(240, 68, 36, 0.1)';
+                        (e.currentTarget as HTMLElement).style.color = '#111110';
+                        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(240, 68, 36, 0.25)';
                       }}
                     >
                       View Certificate <ExternalLink size={12} />
