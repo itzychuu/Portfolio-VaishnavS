@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react';
 
+const REVEAL_SELECTOR = '.reveal, .reveal-left, .reveal-right, .reveal-scale';
+
 export function useScrollReveal() {
   useEffect(() => {
-    // If reduced motion is requested, reveal all elements immediately
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach((el) => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
         el.classList.add('visible');
       });
       return;
@@ -19,13 +22,38 @@ export function useScrollReveal() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     );
 
-    const elements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
-    elements.forEach((el) => observer.observe(el));
+    const observeAll = (root: ParentNode = document) => {
+      root.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
+        if (!el.classList.contains('visible')) {
+          observer.observe(el);
+        }
+      });
+    };
 
-    return () => observer.disconnect();
+    observeAll();
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        mutation.addedNodes.forEach((node) => {
+          if (node instanceof HTMLElement) {
+            if (node.matches(REVEAL_SELECTOR)) {
+              observer.observe(node);
+            }
+            observeAll(node);
+          }
+        });
+      }
+    });
+
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
   }, []);
 }
 

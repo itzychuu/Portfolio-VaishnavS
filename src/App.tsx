@@ -1,38 +1,38 @@
-import { useScrollReveal, useProgressBars } from '@/hooks/useScrollReveal';
+import { lazy, Suspense } from 'react';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 import TargetCursor from '@/components/TargetCursor/TargetCursor';
 import Background from '@/components/Background';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Projects from '@/components/Projects';
-import Skills from '@/components/Skills';
-import Experience from '@/components/Experience';
-import Certificates from '@/components/Certificates';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
+
+const About = lazy(() => import('@/components/About'));
+const Projects = lazy(() => import('@/components/Projects'));
+const Skills = lazy(() => import('@/components/Skills'));
+const Experience = lazy(() => import('@/components/Experience'));
+const Certificates = lazy(() => import('@/components/Certificates'));
+const Contact = lazy(() => import('@/components/Contact'));
+const Footer = lazy(() => import('@/components/Footer'));
 
 function App() {
   useScrollReveal();
-  useProgressBars();
 
   return (
     <>
-      {/* Page-load overlay: fades from solid black to transparent on every load */}
       <div className="page-overlay" aria-hidden="true" />
       <TargetCursor
-        spinDuration={2}
+        spinDuration={2.4}
         hoverDuration={0.2}
-        size={36}
-        cornerSize={12}
-        thickness={3}
+        size={28}
+        cornerSize={8}
+        thickness={1.5}
         padding={6}
-        dotSize={4}
-        cursorColor="#ffffff"
+        dotSize={3}
+        cursorColor="rgba(255, 255, 255, 0.85)"
         cursorColorOnTarget="#ffffff"
         blendMode="difference"
         parallaxOn
         matchRadius
-        showLabel
+        showLabel={false}
         clickEffect
         hideDefaultCursor
         targetSelector="a, button, .cursor-target, [role='button'], input, textarea"
@@ -43,15 +43,19 @@ function App() {
 
       <main className="relative" style={{ zIndex: 2 }}>
         <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Experience />
-        <Certificates />
-        <Contact />
+        <Suspense fallback={<div className="min-h-[40vh]" />}>
+          <About />
+          <Projects />
+          <Skills />
+          <Experience />
+          <Certificates />
+          <Contact />
+        </Suspense>
       </main>
 
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </>
   );
 }
