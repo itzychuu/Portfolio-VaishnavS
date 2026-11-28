@@ -26,7 +26,10 @@ function Counter({ value, label }: { value: number; label: string }) {
 
 export default function About() {
   return (
-    <section id="about" className="relative py-16 sm:py-28 scroll-mt-20" style={{ zIndex: 2 }}>
+    <section
+      id="about"
+      className="relative z-10 py-16 sm:py-28 scroll-mt-20 bg-[#070707] border-t border-white/[0.12] rounded-t-3xl shadow-[0_-32px_80px_rgba(0,0,0,0.95)]"
+    >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-14">
         {/* Eyebrow */}
         <div className="flex items-center gap-3 mb-4 reveal">

@@ -124,9 +124,6 @@ export default function Projects() {
             >
               Featured <span className="text-neutral-400 font-light">Projects</span>
             </h2>
-            <p className="text-sm text-neutral-400 mt-2 reveal delay-200">
-              Drag sideways or click any card to explore.
-            </p>
           </div>
 
           <button

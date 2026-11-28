@@ -1,14 +1,24 @@
 import { ArrowUpRight, Mail, ChevronDown } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+
+  const heroOpacity = useTransform(scrollY, [80, 760], [1, 0]);
+  const heroScale = useTransform(scrollY, [80, 760], [1, 0.92]);
+  const heroY = useTransform(scrollY, [80, 760], [0, 32]);
 
   return (
-    <section
+    <motion.section
       id="home"
-      className="relative w-full min-h-[100dvh] flex flex-col justify-between overflow-hidden pt-20 sm:pt-20 pb-6 sm:pb-8"
-      style={{ fontFamily: 'var(--font-body)' }}
+      className="sticky top-0 z-0 w-full min-h-[100dvh] flex flex-col justify-between overflow-hidden pt-20 sm:pt-20 pb-6 sm:pb-8 will-change-transform"
+      style={{
+        fontFamily: 'var(--font-body)',
+        opacity: shouldReduceMotion ? 1 : heroOpacity,
+        scale: shouldReduceMotion ? 1 : heroScale,
+        y: shouldReduceMotion ? 0 : heroY,
+      }}
     >
       {/* Main Hero Content */}
       <div className="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-10 lg:px-14 flex-1 flex items-center">
@@ -161,6 +171,6 @@ export default function Hero() {
           />
         </a>
       </div>
-    </section>
+    </motion.section>
   );
 }

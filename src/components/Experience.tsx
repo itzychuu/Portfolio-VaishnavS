@@ -1,29 +1,29 @@
-import { Briefcase, GraduationCap, Award } from 'lucide-react';
+import { Briefcase, GraduationCap, Award, Trophy } from 'lucide-react';
 
 const experiences = [
   {
     role: 'Secretary',
     company: 'IEEE IAS SBCE',
     period: '2026 — Present',
-    desc: 'Leading end-to-end development of premium web applications for global clients. Specializing in React, Node.js, and cinematic UI design.',
+    desc: 'Managing the society of IEEE IAS SBCE. Leading various events, workshops, and technical sessions for the students.',
   },
   {
     role: 'Creative Team Lead',
     company: 'MuLearn SBC',
     period: '2025 — Present',
-    desc: 'Built and maintained SaaS platforms serving 10k+ users. Implemented CI/CD pipelines and improved performance by 40%.',
+    desc: 'Led 20+ ideations. Actively leads and participates in event ideation, planning and execution',
   },
   {
     role: 'Volunteer',
     company: 'TinkerHub SBCE',
     period: '2025 — Present',
-    desc: 'Developed responsive user interfaces with React and TypeScript. Collaborated with design teams to ship pixel-perfect products.',
+    desc: 'Volunteer at Tinkerhub Idea Team SBCE. Actively participated and volunteered in events',
   },
   {
     role: 'Social Media and Marketing Volunteer',
     company: 'KTUSpot.in',
-    period: '2026 — Present',
-    desc: 'Developed responsive user interfaces with React and TypeScript. Collaborated with design teams to ship pixel-perfect products.',
+    period: '2026 — 2026',
+    desc: 'Managed Social media and marketing at KTUSPOT',
   },
 ];
 
@@ -42,12 +42,33 @@ const education = [
   },
 ];
 
+const achievements = [
+  {
+    title: 'BrainHack 2026: 3rd place Winners',
+    event: 'State Level Hackathon - College of Engineering, Adoor',
+    year: '2026',
+    detail: '12 hour state level hackathon. Built Talent Pilot - An AI Resume Evaluator and Interview Question Generator',
+  },
+  {
+    title: 'Astra 2026: 2nd Place Winners',
+    event: 'State Level Hackathon - Carmel Polytechnic College, Punnapra',
+    year: '2026',
+    detail: '24 hour hackathon. Built ARCANA - AI Powered Phishing and Fraud Detection System',
+  },
+  {
+    title: 'Prism 2026 - 2nd Place Winners',
+    event: 'State Level Hackathon - College of Engineering, Aranmula',
+    year: '2026',
+    detail: '24 hour hackathon. Built AEGIS - AI Powered Phishing and Fraud Detection System. Improved version of ARCANA Engine',
+  },
+];
+
 export default function Experience() {
   return (
     <section id="experience" className="relative py-16 sm:py-28 scroll-mt-20" style={{ zIndex: 2 }}>
       <div className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Heading & Intro */}
+          {/* Left Column: Heading, Intro & Education */}
           <div className="lg:col-span-5 reveal-left">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-7 h-px bg-white/40" />
@@ -58,46 +79,37 @@ export default function Experience() {
               className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] leading-[1.08] mb-5 text-white"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              Experience <span className="text-neutral-400 font-light">&amp;</span> Education
+              Experience <span className="text-neutral-400 font-light">&amp;</span> Achievements
             </h2>
 
-            <p className="text-sm text-neutral-400 leading-relaxed max-w-md mb-8">
-              Internships, leadership roles, community contributions, and academic milestones that have shaped my skills and perspective.
-            </p>
-
-            {/* Education Summary Cards */}
-            <div className="space-y-3.5">
+            {/* Compact Achievements & Hackathon Wins */}
+            <div className="space-y-3">
               <h3
                 className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 mb-3"
                 style={{ fontFamily: 'var(--font-mono-tech)' }}
               >
-                <GraduationCap size={14} className="text-neutral-300" />
-                <span>Education</span>
+                <Trophy size={14} className="text-neutral-300" />
+                <span>Achievements</span>
               </h3>
 
-              {education.map((edu) => (
-                <div key={edu.degree} className="glass glass-hover rounded-2xl p-4 sm:p-5">
+              {achievements.map((item) => (
+                <div key={item.title} className="glass glass-hover rounded-2xl p-4">
                   <div className="flex items-start justify-between gap-3 mb-1">
                     <h4
-                      className="text-sm sm:text-base font-semibold text-white"
+                      className="text-xs sm:text-sm font-semibold text-white"
                       style={{ fontFamily: 'var(--font-alt)' }}
                     >
-                      {edu.degree}
+                      {item.title}
                     </h4>
                     <span
                       className="text-[10px] uppercase tracking-[0.12em] text-neutral-400 shrink-0 mt-0.5"
                       style={{ fontFamily: 'var(--font-mono-tech)' }}
                     >
-                      {edu.period}
+                      {item.year}
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-400 mb-2.5">{edu.institution}</p>
-                  {edu.achievements.map((a) => (
-                    <div key={a} className="flex items-center gap-1.5 text-xs text-neutral-300">
-                      <Award size={12} className="text-neutral-400 shrink-0" />
-                      <span>{a}</span>
-                    </div>
-                  ))}
+                  <p className="text-[11px] text-neutral-300 mb-1.5">{item.event}</p>
+                  <p className="text-xs text-neutral-400 leading-relaxed">{item.detail}</p>
                 </div>
               ))}
             </div>

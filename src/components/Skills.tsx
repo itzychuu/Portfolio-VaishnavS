@@ -230,14 +230,14 @@ export default function Skills() {
       >
         {selectedCategory === 'All' ? (
           <>
-            <SkillTape items={tape1} direction="left" angle={-2.2} duration="38s" highlighted />
-            <SkillTape items={tape2} direction="right" angle={1.8} duration="42s" />
-            <SkillTape items={tape3} direction="left" angle={-1.4} duration="35s" highlighted />
+            <SkillTape items={tape1} direction="left" angle={-2.2} duration="75s" highlighted />
+            <SkillTape items={tape2} direction="right" angle={1.8} duration="82s" />
+            <SkillTape items={tape3} direction="left" angle={-1.4} duration="70s" highlighted />
           </>
         ) : (
           <>
-            <SkillTape items={selectedItems} direction="left" angle={-2} duration="26s" highlighted />
-            <SkillTape items={selectedItems} direction="right" angle={1.6} duration="30s" />
+            <SkillTape items={selectedItems} direction="left" angle={-2} duration="56s" highlighted />
+            <SkillTape items={selectedItems} direction="right" angle={1.6} duration="64s" />
           </>
         )}
       </div>
